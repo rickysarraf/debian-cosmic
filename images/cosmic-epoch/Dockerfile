@@ -38,6 +38,12 @@ RUN git config --global --add safe.directory /build && \
     patch -p1 < /patches/0002-cosmic-notifications-sigpipe-guard-and-libc-dep.patch && \
     patch -p1 < /patches/0003-xdg-desktop-portal-cosmic-build-release.patch
 
+# Dry-run every just and make line of `just install` before compiling.
+# A bad recipe override fails here, after the clone, instead of hours later.
+COPY preflight-just.sh /usr/local/bin/preflight-just
+RUN chmod 755 /usr/local/bin/preflight-just && \
+    preflight-just /export /usr
+
 # 3. Build and install FULL stack
 RUN mkdir -p /export/usr && \
     just install /export /usr
