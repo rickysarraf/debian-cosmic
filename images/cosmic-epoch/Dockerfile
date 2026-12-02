@@ -35,7 +35,8 @@ COPY patches/ /patches/
 RUN git config --global --add safe.directory /build && \
     git clone --recursive --branch epoch-1.12.0 https://github.com/pop-os/cosmic-epoch.git . && \
     patch -p1 < /patches/0001-cosmic-store-packagekit-feature.patch && \
-    patch -p1 < /patches/0002-cosmic-notifications-sigpipe-guard-and-libc-dep.patch
+    patch -p1 < /patches/0002-cosmic-notifications-sigpipe-guard-and-libc-dep.patch && \
+    patch -p1 < /patches/0003-xdg-desktop-portal-cosmic-build-release.patch
 
 # 3. Build and install FULL stack
 RUN mkdir -p /export/usr && \

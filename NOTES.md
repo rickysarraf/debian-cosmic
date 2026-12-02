@@ -49,6 +49,12 @@ patch). It edits the epoch-root justfile's `build:` recipe,
   disconnects, panicking with an alarming backtrace. Ignore SIGPIPE at startup
   (and quiet the "Broken pipe" panic hook), and add `libc = "0.2"` for the
   `signal()` call.
+- `0003-xdg-desktop-portal-cosmic-build-release.patch` — the epoch root
+  recipe called `just debug=0` in xdg-desktop-portal-cosmic. That
+  component's 1.12.0 justfile no longer defines `debug` (its default is
+  `build-release`, and install copies `target/release`). Current just
+  rejects the override, which failed the epoch image on the last
+  component. The patch calls `just build-release` instead.
 
 ## cosmic-utils-monorepo — curated community applets
 

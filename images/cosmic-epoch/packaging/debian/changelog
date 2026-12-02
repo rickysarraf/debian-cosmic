@@ -181,6 +181,10 @@ cosmic-epoch-monorepo (1.12.0-1) unstable; urgency=low
     cosmic-icons stays data-only, as in 1.11.0.
   * The downstream patches still apply on this tag: the cosmic-store
     PackageKit feature, and the cosmic-notifications SIGPIPE guard.
+  * Build xdg-desktop-portal-cosmic with just build-release. That
+    component's epoch-1.12.0 justfile no longer defines debug, and the
+    root recipe's "just debug=0" aborts on current just. The install
+    step still copies target/release.
 
  -- Ritesh Raj Sarraf <rrs@debian.org>  Wed, 02 Dec 2026 09:49:00 +0000
 

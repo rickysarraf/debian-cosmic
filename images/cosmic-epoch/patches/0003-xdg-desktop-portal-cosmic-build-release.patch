@@ -1,0 +1,19 @@
+From: Ritesh Raj Sarraf <rrs@debian.org>
+Subject: [PATCH] xdg-desktop-portal-cosmic: build with build-release
+
+epoch-1.12.0's portal justfile dropped the debug variable. Its default
+recipe is already build-release, and install copies target/release.
+The root recipe still ran `just debug=0`, which current just rejects
+when the variable is not in the justfile. That aborted the epoch image
+on the last component.
+--- a/justfile
++++ b/justfile
+@@ -31,7 +31,7 @@ build:
+     {{ make }} -C cosmic-wallpapers all
+     {{ make }} -C cosmic-workspaces-epoch all
+     {{ just }} pop-launcher/build-release
+-    cd xdg-desktop-portal-cosmic && {{ just }} debug=0
++    cd xdg-desktop-portal-cosmic && {{ just }} build-release
+ 
+ install rootdir="" prefix="/usr/local": build
+     {{ just }} rootdir={{rootdir}} prefix={{prefix}} cosmic-applets/install
