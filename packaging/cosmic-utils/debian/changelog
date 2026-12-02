@@ -1,3 +1,16 @@
+cosmic-utils-monorepo (1.12.0-1) unstable; urgency=low
+
+  * Synchronized with COSMIC Epoch 1.12.0.
+  * Refresh the dictionary-applet patch against cosmic-ext-applet-dict
+    v0.4.1. The previous patch failed to apply, which failed the weekly
+    cosmic-utils build on 2026-11-21 and 2026-11-28. The cosmic-epoch leg of
+    those runs succeeded.
+  * Pin clippy-land (08041b5), cosmic-ext-applet-dict v0.4.1 and
+    cosmic-ext-applet-tempest (7a355a5) so the weekly build does not follow
+    floating upstream heads.
+
+ -- Ritesh Raj Sarraf <rrs@debian.org>  Wed, 02 Dec 2026 09:49:00 +0000
+
 cosmic-utils-monorepo (1.11.0-1) unstable; urgency=low
 
   * Synchronized with COSMIC Epoch 1.11.0.

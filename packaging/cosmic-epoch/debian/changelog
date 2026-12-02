@@ -1,3 +1,22 @@
+cosmic-epoch-monorepo (1.12.0-1) unstable; urgency=low
+
+  * New upstream release: COSMIC Epoch 1.12.0.
+    Theme bundles (Constellations), JPEG XL via jxl-rs, and zbus 6 land in
+    this tag. The epoch justfile already builds and installs every component
+    it lists, including cosmic-initial-setup, cosmic-osk, cosmic-viewer,
+    cosmic-workspaces-epoch and xdg-desktop-portal-cosmic. Those five are the
+    projects this release's version-update script started tracking. They were
+    already in the 1.11.0 install recipe, so the tag bump picks up their new
+    commits.
+  * Two submodule names are not installed, matching upstream's justfile.
+    simple-wrapper is listed in .gitmodules but epoch-1.12.0 has no gitlink
+    for it. cosmic-sound-theme is pinned by the tag and is not in the install
+    recipe.
+  * Downstream patches still apply on this tag: the cosmic-store packagekit
+    feature, and the cosmic-notifications SIGPIPE guard.
+
+ -- Ritesh Raj Sarraf <rrs@debian.org>  Wed, 02 Dec 2026 09:49:00 +0000
+
 cosmic-epoch-monorepo (1.11.0-1) unstable; urgency=low
 
   * New upstream release: Cosmic Epoch 1.11.0.
