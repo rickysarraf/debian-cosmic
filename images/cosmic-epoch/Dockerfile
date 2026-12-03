@@ -33,9 +33,16 @@ COPY patches/ /patches/
 
 # Mark the directory as safe for git
 RUN git config --global --add safe.directory /build && \
-    git clone --recursive --branch epoch-1.11.0 https://github.com/pop-os/cosmic-epoch.git . && \
+    git clone --recursive --branch epoch-1.12.0 https://github.com/pop-os/cosmic-epoch.git . && \
     patch -p1 < /patches/0001-cosmic-store-packagekit-feature.patch && \
-    patch -p1 < /patches/0002-cosmic-notifications-sigpipe-guard-and-libc-dep.patch
+    patch -p1 < /patches/0002-cosmic-notifications-sigpipe-guard-and-libc-dep.patch && \
+    patch -p1 < /patches/0003-xdg-desktop-portal-cosmic-build-release.patch
+
+# Dry-run every just and make line of `just install` before compiling.
+# A bad recipe override fails here, after the clone, instead of hours later.
+COPY preflight-just.sh /usr/local/bin/preflight-just
+RUN chmod 755 /usr/local/bin/preflight-just && \
+    preflight-just /export /usr
 
 # 3. Build and install FULL stack
 RUN mkdir -p /export/usr && \

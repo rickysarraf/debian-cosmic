@@ -49,6 +49,12 @@ patch). It edits the epoch-root justfile's `build:` recipe,
   disconnects, panicking with an alarming backtrace. Ignore SIGPIPE at startup
   (and quiet the "Broken pipe" panic hook), and add `libc = "0.2"` for the
   `signal()` call.
+- `0003-xdg-desktop-portal-cosmic-build-release.patch` — the epoch root
+  recipe called `just debug=0` in xdg-desktop-portal-cosmic. That
+  component's 1.12.0 justfile no longer defines `debug` (its default is
+  `build-release`, and install copies `target/release`). Current just
+  rejects the override, which failed the epoch image on the last
+  component. The patch calls `just build-release` instead.
 
 ## cosmic-utils-monorepo — curated community applets
 
@@ -65,5 +71,7 @@ Downstream integration carried in the packaging:
   entry deserializes as `true`).
 - **cosmic-ext-applet-dict (dictionary)** — upstream embedded SQLite by
   default, with an optional local DICT-protocol backend (`dict_server`) on
-  localhost dictd, plus an IPC-based `--toggle` shortcut. Both landed as
-  upstream patches applied in the Debian packaging (1.5.0-2 / 1.5.0-3).
+  localhost dictd, plus an IPC-based `--toggle` shortcut. The patch is
+  refreshed against applet tag v0.4.1 (the 1.11.0-era patch no longer
+  applies). The three applets are pinned in the image Dockerfile so the
+  weekly build does not follow floating upstream heads.

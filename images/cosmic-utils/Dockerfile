@@ -35,21 +35,29 @@ RUN mkdir -p /export/usr
 
 # clippy-land (Clipboard manager applet)
 COPY patches/0002-clippy-land-desktop-exec-path-and-history-persistence.patch /tmp/
+# Pinned commits. The weekly schedule builds this image from main, and a
+# floating default branch is what broke cosmic-ext-applet-dict on 2026-11-21
+# and 2026-11-28.
 RUN git clone --depth 1 https://github.com/k33wee/clippy-land.git && \
     cd clippy-land && \
+    git fetch --depth 1 origin 08041b5ca18b7e61796b95825c83b29811947a86 && \
+    git checkout --detach 08041b5ca18b7e61796b95825c83b29811947a86 && \
     patch -p1 < /tmp/0002-clippy-land-desktop-exec-path-and-history-persistence.patch && \
     just build-release && just prefix=/export/usr install
 
 # cosmic-ext-applet-dict (embedded sqlite default; optional dictd via dict_server + IPC toggle)
 COPY patches/0001-cosmic-ext-applet-dict-localhost-backend-and-ipc-toggle.patch /tmp/
-RUN git clone --depth 1 https://github.com/cosmic-utils/cosmic-ext-applet-dict.git && \
+RUN git clone --depth 1 --branch v0.4.1 https://github.com/cosmic-utils/cosmic-ext-applet-dict.git && \
     cd cosmic-ext-applet-dict && \
     patch -p1 < /tmp/0001-cosmic-ext-applet-dict-localhost-backend-and-ipc-toggle.patch && \
     just build-release && just rootdir=/export prefix=/usr install
 
 # cosmic-ext-applet-tempest (Tempest weather forecast applet)
 RUN git clone --depth 1 https://github.com/VintageTechie/cosmic-ext-applet-tempest.git && \
-    cd cosmic-ext-applet-tempest && just build-release && just rootdir=/export prefix=/usr install
+    cd cosmic-ext-applet-tempest && \
+    git fetch --depth 1 origin 7a355a5d48d2a60d65ab97ff64be45dd2256baec && \
+    git checkout --detach 7a355a5d48d2a60d65ab97ff64be45dd2256baec && \
+    just build-release && just rootdir=/export prefix=/usr install
 
 # 3. SANitization: Remove fundamental system binaries
 RUN rm -f /export/usr/bin/env /export/usr/bin/bash /export/usr/bin/sh /export/usr/bin/dash

@@ -1,3 +1,193 @@
+cosmic-epoch-monorepo (1.12.0-1) unstable; urgency=low
+
+  * New upstream release: COSMIC Epoch 1.12.0.
+    Theme bundles called Constellations ship wallpaper, accent colors,
+    icons and fonts as one pack. Most of these changes were already in
+    Pop!_OS 26.04; this tag is where the detailed notes land. JPEG XL
+    handling moves to jxl-rs, and several components move to zbus 6.
+    - Translation updates and dependency updates for many projects
+    - cosmic-app-library:
+      - Launch apps with the right priority and cgroup
+      - Include apps in the Settings category in the System group
+      - Fix apps that daemonize, such as Zed, closing on startup
+      - Fix screen flicker when opening with frosted glass
+      - Fix the position of the app library the first time it opens
+    - cosmic-applets:
+      - Fix stretched thumbnails and short titles in the audio applet
+      - Launch apps with the right priority and cgroup
+      - Answer the bluez AuthorizeService message with the paired state
+      - Skip GPU environment variables when that GPU is already the
+        default
+      - Theme bundles
+      - Fix app actions not working
+      - Do not abort or wait forever on Wayland errors
+      - Make the VPN list scrollable, with a fixed maximum height
+      - Do not abort the workspaces or tiling applets when the
+        workspaces manager is gone
+    - cosmic-bg:
+      - Switch to jxl-rs for JPEG XL
+      - Theme bundles
+      - New default configs
+    - cosmic-comp:
+      - Use the updated position for pointer-motion events, which may
+        fix some mouse-capture issues
+      - Reload display state less often, which makes arranging displays
+        in cosmic-settings smoother
+      - Fix text contrast on widgets with accent-color backgrounds
+      - Fix OutputId namespace calculation on 32-bit systems
+      - Refactor the tiling code
+      - Do not place a submenu inside a tile when its parent is outside
+        that tile
+      - Update toplevel info when window geometry changes, so window
+        screenshots are positioned correctly
+      - Raise the Wayland connection buffer so a slow client is less
+        likely to lose the connection
+      - Join surface threads on device_changed, fixing a crash when
+        monitors wake
+      - Drop mismatched output groups, fixing a crash from a hand-edited
+        output configuration
+      - Truncate window titles on Unicode character boundaries
+      - Fix a panic when focusing an empty focus stack
+      - Pick the highest refresh rate when a mode does not name one
+      - Restore focus when a session lock is active and no target is set
+      - Reset the CRTC gamma LUT Plymouth may leave set, which fixes
+        panel flickering
+      - Default touchpads to natural scrolling
+      - Default window decorations to server-side
+      - Update to zbus 6
+      - Replace paragraph separators in window titles
+      - Fix a crash when outputs are enabled while the magnifier is on
+      - Do not restore a saved size that no longer fits the window group
+      - Add font smoothing for XWayland applications
+      - Retry opening a DRM device on EAGAIN
+      - Allow XWayland to be disabled with an environment variable
+      - Send output-enter events to cursor surfaces so a client-drawn
+        cursor can be scaled
+      - Use one lock for the iced program, and track stack keyboard
+        focus more accurately
+      - Make the cursor size configurable
+    - cosmic-edit:
+      - Daemonize only when started from a terminal
+      - Fix highlight rendering
+      - Use the selected text when opening find or find-and-replace
+    - cosmic-files:
+      - Update zip-rs to 9 for the security fixes
+      - Daemonize only when started from a terminal
+      - Fall back to a GIO copy when a gvfs FUSE read fails, which
+        fixes MTP copies
+      - Split tab handling into modules and use GIO for trash, fixing
+        some trash failures
+      - Skip cleanup when a file operation fails
+      - Use write_all_at so a copy is not truncated
+      - Do not follow a symlink that is the root of a copy
+      - Propagate sync errors, and batch sync without dropping file
+        descriptors
+      - Show thumbnails in the trash
+      - Sync a move across disks before deleting the source
+      - Switch to jxl-rs for JPEG XL
+      - Serve org.freedesktop.FileManager1 again after the zbus 6
+        upgrade
+      - Sync in batches so a large copy does not exhaust file
+        descriptors
+      - Show mounted drives in the move-to and copy-to dialogs
+      - Treat fuse.onedriver as a remote filesystem
+      - Fix the encoding used when pasting Unicode text
+      - Update icons when the theme changes
+    - cosmic-greeter:
+      - Hide the password prompt while a username is being typed
+      - Wait between failed PAM attempts
+      - Switch to jxl-rs for JPEG XL
+      - Update to zbus 6
+      - Update the fallback background
+    - cosmic-initial-setup:
+      - Add an automatic-updates page
+      - Theme bundles
+      - Fix a panic when the scale changes and no display is loaded
+    - cosmic-launcher:
+      - Keep the default discrete GPU
+      - Launch apps with the right priority and cgroup
+      - Update the developer name and contact
+      - Skip GPU environment variables when that GPU is already the
+        default
+    - cosmic-notifications:
+      - Add an option to show notifications over fullscreen windows
+    - cosmic-osd:
+      - Prevent the polkit agent dialog from hanging
+    - cosmic-panel:
+      - Theme bundles
+      - Fix the corner radius of the round appearance
+      - Fix an applet that stayed open under another compositor
+      - Set the default dock size, and fix a panic when the scale
+        changes
+      - Fix protocol errors
+      - Keep the panel in sync when a maximized window moves to another
+        workspace or output
+      - Redraw the panel when an applet window goes away
+      - Restart an applet that was killed by a signal
+      - Clean up the client of an applet that exited
+    - cosmic-session:
+      - Import SSH_AUTH_SOCK only when it is set
+    - cosmic-settings:
+      - Add a command that opens the custom-shortcuts page
+      - Answer bluez AuthorizeService with the device's paired state
+      - Default touchpads to natural scrolling
+      - Add the Pop!_OS update page
+      - Add a server-side or client-side decoration setting, mainly for
+        Qt, and default to server-side decorations
+      - Theme bundles
+      - Fix custom font and icon selection
+      - Register the Bluetooth agent again when bluetoothd restarts
+      - Switch to jxl-rs for JPEG XL
+      - Bluetooth improvements
+      - Fix a sound-page panic when an audio device is removed
+      - Make the packaged default theme match the theme after a reset
+      - Add a pointer-size setting
+      - Fix a panic when the navbar is toggled during a search
+    - cosmic-settings-daemon:
+      - Fix a division by zero when no keyboard layout is set
+      - Theme bundles
+      - Restore audio controls after PipeWire restarts
+      - Mirror the cursor size to GTK
+      - Fix Bluetooth headset control on Pop!_OS 26.04
+    - cosmic-store:
+      - Remember the scroll position when opening application details
+      - Keep the default discrete GPU
+      - Launch apps with the right priority and cgroup
+      - Refresh AppStream data for system Flatpak remotes
+      - Terminate the Flatpak rebase id list with NULL
+    - cosmic-term:
+      - Do not paste into the terminal while search or a context drawer
+        is open
+      - Daemonize only when started from a terminal
+      - List every monospace font
+    - xdg-desktop-portal-cosmic:
+      - Fix a crash when a dialog is answered a second time
+      - Require a source to be selected before the screen is shared
+      - Fix a protocol error that can break screen capture
+      - Do not exit if an output is removed before its addition is
+        handled
+      - Do not let the Wayland thread sleep while an event is queued
+      - Draw boolean choices, and return the choices when the access
+        dialog is denied
+  * Packaging follows upstream's justfile. It already builds and
+    installs every component that recipe lists, including
+    cosmic-initial-setup, cosmic-osk, cosmic-viewer,
+    cosmic-workspaces-epoch and xdg-desktop-portal-cosmic. Those five
+    are the projects this release's version-update script started
+    tracking. They were already in the 1.11.0 install recipe, so the
+    tag bump is what picks up their new commits. simple-wrapper is
+    still named in .gitmodules, but epoch-1.12.0 has no gitlink for it.
+    cosmic-sound-theme is pinned by the tag and is not installed.
+    cosmic-icons stays data-only, as in 1.11.0.
+  * The downstream patches still apply on this tag: the cosmic-store
+    PackageKit feature, and the cosmic-notifications SIGPIPE guard.
+  * Build xdg-desktop-portal-cosmic with just build-release. That
+    component's epoch-1.12.0 justfile no longer defines debug, and the
+    root recipe's "just debug=0" aborts on current just. The install
+    step still copies target/release.
+
+ -- Ritesh Raj Sarraf <rrs@debian.org>  Wed, 02 Dec 2026 09:49:00 +0000
+
 cosmic-epoch-monorepo (1.11.0-1) unstable; urgency=low
 
   * New upstream release: Cosmic Epoch 1.11.0.
