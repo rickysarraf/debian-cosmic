@@ -48,6 +48,57 @@ RUN chmod 755 /usr/local/bin/preflight-just && \
 RUN mkdir -p /export/usr && \
     just install /export /usr
 
+# Install built-in COSMIC Constellation theme bundles, wallpapers, and Universe icons
+ARG COSMIC_THEME_BUNDLES_COMMIT=792870f4adbe13eb5c178f530f7e5b7aedfc6bb6
+RUN apt-get update && apt-get install -y --no-install-recommends git-lfs && \
+    rm -rf /var/lib/apt/lists/* && \
+    git clone --no-checkout https://github.com/pop-os/cosmic-theme-bundles.git /tmp/cosmic-theme-bundles && \
+    cd /tmp/cosmic-theme-bundles && \
+    git lfs install --local && \
+    git checkout "${COSMIC_THEME_BUNDLES_COMMIT}" && \
+    git lfs pull && \
+    just rootdir=/export prefix=/usr install && \
+    for name in \
+        system76-cosmic-dark.png \
+        system76-cosmic-light.png \
+        system76-dunes.png \
+        system76-mirror-grove-dark.png \
+        system76-mirror-grove-light.png \
+        system76-still-peaks-dark.png \
+        system76-still-peaks-light.png \
+        seth-universe-blue-dark.png \
+        seth-universe-blue-light.png \
+        seth-universe-green-dark.png \
+        seth-universe-green-light.png \
+        seth-universe-orange-dark.png \
+        seth-universe-orange-light.png \
+        seth-universe-red-dark.png \
+        seth-universe-red-light.png; do \
+        f="/export/usr/share/backgrounds/cosmic/$name"; \
+        [ -f "$f" ] || { echo "Missing Constellation wallpaper: $f" >&2; exit 1; }; \
+        sz=$(wc -c < "$f"); \
+        if [ "$sz" -lt 1024 ] || grep -q "https://git-lfs.github.com/spec/v1" "$f"; then \
+            echo "Stub or LFS pointer wallpaper detected: $f ($sz bytes)" >&2; \
+            exit 1; \
+        fi; \
+    done && \
+    [ -n "$(find '/export/usr/share/icons/Universe - Blue' '/export/usr/share/icons/Universe - Green' '/export/usr/share/icons/Universe - Orange' '/export/usr/share/icons/Universe - Red' -type f \( -name '*.png' -o -name '*.svg' \) -print -quit)" ] || { \
+        echo "No installed Universe icon assets found" >&2; exit 1; \
+    } && \
+    find '/export/usr/share/icons/Universe - Blue' \
+         '/export/usr/share/icons/Universe - Green' \
+         '/export/usr/share/icons/Universe - Orange' \
+         '/export/usr/share/icons/Universe - Red' \
+         -type f \( -name '*.png' -o -name '*.svg' \) -exec sh -c ' \
+        for f do \
+            sz=$(wc -c < "$f"); \
+            if [ "$sz" -lt 100 ] || grep -q "https://git-lfs.github.com/spec/v1" "$f"; then \
+                echo "Stub or LFS pointer icon asset detected: $f ($sz bytes)" >&2; \
+                exit 1; \
+            fi; \
+        done' _ {} + && \
+    rm -rf /tmp/cosmic-theme-bundles
+
 # 4. SANitization: Remove fundamental system binaries to protect host integrity
 RUN rm -f /export/usr/bin/env /export/usr/bin/bash /export/usr/bin/sh /export/usr/bin/dash
 

@@ -36,6 +36,20 @@ patch). It edits the epoch-root justfile's `build:` recipe,
 `{{ just }} cosmic-store/build-release --features packagekit`.
 `packagekit-zbus` is pure zbus, so no new `-dev` libraries are needed.
 
+## COSMIC Constellations — built-in theme bundles
+
+The 16 built-in Constellation theme presets (8 themes in dark and light
+variants), their background wallpapers, and the `Universe - *` icon themes
+come from `https://github.com/pop-os/cosmic-theme-bundles`, pinned at commit
+`792870f4adbe13eb5c178f530f7e5b7aedfc6bb6` in `images/cosmic-epoch/Dockerfile`
+and installed directly into `/export/usr` alongside `cosmic-epoch`.
+
+- Installed into the epoch image (not a Flatpak and not a separate `.deb`
+  package), so one `/export` tree populates both the `sysext` image and
+  `cosmic-epoch-monorepo.deb`.
+- Community `.zip` bundle catalogs (`cosmic-constellations` and
+  `system76-constellations`) are out of scope.
+
 ## Downstream patches — images/cosmic-epoch/patches/
 
 - `0001-cosmic-store-packagekit-feature.patch` — build cosmic-store with the
